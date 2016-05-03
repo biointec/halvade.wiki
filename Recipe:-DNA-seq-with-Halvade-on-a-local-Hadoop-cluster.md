@@ -35,6 +35,7 @@ While you are downloading the dbsnp database, the bwa index can be created, for 
 
 This will create 5 files which will be uploaded to HDFS to be used in Halvade in the last step.
 
+### GATK
 Halvade uses GATK to run, so the binary needs to be present in the bin.tar.gz file. We have already extracted this bin.tar.gz file which resulted in a bin/ directory. Add the _GenomeAnalysisTK.jar_ file to this folder and with this bin folder make a new bin.tar.gz file:
 
     rm bin.tar.gz
