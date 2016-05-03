@@ -33,6 +33,10 @@ This will create a folder containing the STAR genome which will be uploaded to H
 
     --limitGenomeGenerateRAM 17179869184 --limitBAMsortRAM 17179869184
 
+Halvade uses GATK to run, so the binary needs to be present in the bin.tar.gz file. We have already extracted this bin.tar.gz file which resulted in a bin/ directory. Add the _GenomeAnalysisTK.jar_ file to this folder and with this bin folder make a new bin.tar.gz file:
+
+    rm bin.tar.gz
+    tar -cvzf bin.tar.gz bin/*
 
 ## Step 2: Configuring Hadoop for Halvade
 To use Halvade, Hadoop needs to be installed, in this tutorial the Cloudera distribution of Hadoop, called CDH 5 is used. You can find a detailed description on how to install CDH 5 on your cluster [here](http://www.cloudera.com/content/cloudera/en/documentation/cdh5/v5-0-0/CDH5-Installation-Guide/cdh5ig_cdh5_install.html).
