@@ -33,6 +33,7 @@ This will create a folder containing the STAR genome which will be uploaded to H
 
     --limitGenomeGenerateRAM 17179869184 --limitBAMsortRAM 17179869184
 
+### GATK
 Halvade uses GATK to run, so the binary needs to be present in the bin.tar.gz file. We have already extracted this bin.tar.gz file which resulted in a bin/ directory. Add the _GenomeAnalysisTK.jar_ file to this folder and with this bin folder make a new bin.tar.gz file:
 
     rm bin.tar.gz
