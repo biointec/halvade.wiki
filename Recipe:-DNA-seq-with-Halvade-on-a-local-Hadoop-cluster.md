@@ -3,34 +3,34 @@
 ### Dataset
 The dataset used in this example is the NA12878 dataset. This consists of two gzipped fastq files with paired-end reads that are available for download here:
 
-    $ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_1.fastq.gz
-    $ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_2.fastq.gz
+    wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_1.fastq.gz
+    wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_2.fastq.gz
 
 ### Halvade
 Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v1.1.0 do:
 
-    $ wget https://github.com/ddcap/halvade/releases/download/v1.1.0/Halvade_v1.1.0.tar.gz
-    $ tar xvf Halvade_v1.1.0.tar.gz
+    wget https://github.com/ddcap/halvade/releases/download/v1.1.0/Halvade_v1.1.0.tar.gz
+    tar xvf Halvade_v1.1.0.tar.gz
 
 ### Reference
 The reference is a fasta file containing the human genome, together with an index and a dictionary file, available for download here:
 
-    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.gz
-    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.fai.gz
-    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.dict.gz
-    $ gunzip ucsc.hg19*.gz
+    wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.gz
+    wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.fai.gz
+    wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.dict.gz
+    gunzip ucsc.hg19*.gz
 
 For the BQSR step, GATK needs a dbSNP file which is available for download here:
 
 
-    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.gz
-    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.idx.gz
-    $ gunzip dbsnp_138.hg19*.gz
+    wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.gz
+    wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.idx.gz
+    gunzip dbsnp_138.hg19*.gz
 
 While you are downloading the dbsnp database, the bwa index can be created, for this untar the bin.tar.gz file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
 
-    $ tar xvf bin.tar.gz
-    $ ./bin/bwa index ucsc.hg19.fasta
+    tar xvf bin.tar.gz
+    ./bin/bwa index ucsc.hg19.fasta
 
 This will create 5 files which will be uploaded to HDFS to be used in Halvade in the last step.
 
@@ -44,8 +44,8 @@ Halvade uses GATK to run, so the binary needs to be present in the bin.tar.gz fi
 To use Halvade, Hadoop needs to be installed, in this tutorial the Cloudera distribution of Hadoop, called CDH 5 is used. You can find a detailed description on how to install CDH 5 on your cluster [here](http://www.cloudera.com/content/cloudera/en/documentation/cdh5/v5-0-0/CDH5-Installation-Guide/cdh5ig_cdh5_install.html).
 Make sure each node of your cluster has Java 1.7 installed and uses this as the default Java instance, in Ubuntu use these commands:
 
-    $ sudo apt-get install openjdk-7-jre
-    $ sudo update-alternatives --config java
+    sudo apt-get install openjdk-7-jre
+    sudo update-alternatives --config java
 
 After CDH 5 is installed, this needs to be configured so that Halvade can use all available resources. In Halvade each tasks processes a portion of the input data, however the execution time can vary to a certain degree. For this the task timeout needs to be set high enough, in _mapred-site.xml_ change this property to 30 minutes:
 
@@ -83,21 +83,21 @@ Next, CDH 5 needs to know how many cores and how much memory is available on the
 
 After this the configuration needs to be pushed to all nodes:
 
-    $ scp *-site.xml myuser@myCDHnode-<n>.mycompany.com:/etc/hadoop/conf.my_cluster/
+    scp *-site.xml myuser@myCDHnode-<n>.mycompany.com:/etc/hadoop/conf.my_cluster/
 
 And the MapReduce service needs to be restarted:
 
 On the Resource Manager:
 
-    $ sudo service hadoop-yarn-resourcemanager restart
+    sudo service hadoop-yarn-resourcemanager restart
 
 On each NodeManager:
 
-    $ sudo service hadoop-yarn-nodemanager restart
+    sudo service hadoop-yarn-nodemanager restart
 
 On the JobHistory server:
 
-    $ sudo service hadoop-mapreduce-historyserver restart
+    sudo service hadoop-mapreduce-historyserver restart
 
 ### Intel’s Hadoop Adapter for Lustre
 When using Lustre as the filesystem instead of HDFS, using Intel's adapter for Lustre will increase the performance of Halvade. To enable the Adapter for Lustre you need to change some configurations in your Hadoop installation. In _core-site.xml_ you need to point to the location of Lustre and set the Lustre FileSystem class, if Lustre is mounted on _/mnt/lustre/_ add these to the file:
@@ -140,34 +140,30 @@ After adding these settings to the configuration, the files need to be pushed to
 ### Prepare the data
 First, a directory needs to be made where all the reference, the dbSNP and input files will be stored (change the username accordingly):
 
-    $ hdfs dfs -mkdir -p /user/<username>/halvade/ref/dbsnp/
-    $ hdfs dfs -mkdir /user/<username>/halvade/in/
+    hdfs dfs -mkdir -p /user/<username>/halvade/ref/dbsnp/
+    hdfs dfs -mkdir /user/<username>/halvade/in/
 
 Next the reference, dbSNP and bin.tar.gz files need to be copied to HDFS:
 
-    $ hdfs dfs -put ucsc.hg19.* /user/<username>/halvade/ref/
-    $ hdfs dfs -put dbsnp_138.hg19.vcf* /user/<username>/halvade/ref/dbsnp/
-    $ hdfs dfs -put bin.tar.gz /user/<username>/halvade/
+    hdfs dfs -put ucsc.hg19.* /user/<username>/halvade/ref/
+    hdfs dfs -put dbsnp_138.hg19.vcf* /user/<username>/halvade/ref/dbsnp/
+    hdfs dfs -put bin.tar.gz /user/<username>/halvade/
 
-The input data needs to be preprocessed and stored onto HDFS, this is done with the HalvadeUploaderWithLibs.jar file, run:
+The input data needs to be preprocessed and stored onto HDFS, this is done with HalvadeUploaderWithLibs.jar. For better performance it is advised to increase the Java heap memory for the hadoop command, run these commands:
 
-    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /user/<username>/halvade/in/ -t 8
-
-For better performance it is advised to increase the Java heap memory for the hadoop command, depending on the Hadoop version set these to e.g. 32GB:
-
-    $ export HADOOP_OPTS="-Xmx32g"
-    $ export HADOOP_HEAPSIZE=32768
+    export HADOOP_HEAPSIZE=32768
+    hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /user/<username>/halvade/in/ -t 8
 
 If a different distributed filesystem like Lustre or GPFS is used instead of HDFS, to make sure that Halvade doesn't download the reference to local scratch, just add these files:
 
 For the BWA and GATK reference you need to make these 2 files, based on the fasta filename, e.g. _ucsc.hg19.fasta_:
 
-    $ touch ucsc.hg19.bwa_ref
-    $ touch ucsc.hg19.gatk_ref
+    touch ucsc.hg19.bwa_ref
+    touch ucsc.hg19.gatk_ref
     
 As for the dbSNP a similar file can be made in the directory of the database, e.g. _/lustre/<username>/halvade/ref/dbsnp/_:
 
-    $ touch /lustre/<username>/halvade/ref/dbsnp/.dbsnp
+    touch /lustre/<username>/halvade/ref/dbsnp/.dbsnp
 
 The same is valid if you distributed the reference to each node before executing the job, make sure these files are present on every node so Halvade can find the local files.
 
