@@ -64,11 +64,11 @@ We will install Hadoop in _/home/<username>/hadoop_ for easy access. Download an
 
 To configure the Hadoop installation to run in psuedo-distributed mode edit these files as follows, creating the file or replacing the line if necessary. We assume the one node in the cluster has 128 GBytes of RAM and 24 CPU cores with simultaneous multi threading enabled.
 
-*etc/hadoop/hadoop-env.sh*:
+**etc/hadoop/hadoop-env.sh**:
 
 	export JAVA_HOME=/your/java/bin/directory
 
-*etc/hadoop/core-site.xml*:
+**etc/hadoop/core-site.xml**:
 
 	<configuration>
 	    <property>
@@ -77,7 +77,7 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 	    </property>
 	</configuration>
 
-*etc/hadoop/hdfs-site.xml*:
+**etc/hadoop/hdfs-site.xml**:
 
 	<configuration>
 		<property>
@@ -86,7 +86,7 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 		</property>
 	</configuration>
 
-*etc/hadoop/mapred-site.xml*:
+**etc/hadoop/mapred-site.xml**:
 
     <configuration>
         <property>
@@ -99,7 +99,7 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
         </property>
     </configuration>
 
-*etc/hadoop/yarn-site.xml*:
+**etc/hadoop/yarn-site.xml**:
 
     <configuration>
         <property>
