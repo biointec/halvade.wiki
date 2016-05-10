@@ -197,9 +197,9 @@ The input data needs to be preprocessed and stored onto HDFS, this is done with 
     hadoop jar HalvadeUploaderWithLibs.jar -1 ENCFF005NLJ.fastq.gz -2 ENCFF635CQM.fastq.gz -O /user/<username>/halvade/in/ -t 8
 
 ### Configure Halvade
-Now some configurations need to be set to run Halvade properly, in _example.config_ the basic options are provided, copy this file and adjust accordingly, assuming a 16 node cluster with 128GB memory and 24 cores with simultaneous multi threading:
+Now some configurations need to be set to run Halvade properly, in _example.config_ the basic options are provided, copy this file and adjust accordingly, assuming the single node cluster has 128 GBytes of memory and 24 cores with simultaneous multi threading:
 
-    N=16
+    N=1
     M=128
     C=24
     B="/user/<username>/halvade/bin.tar.gz"
