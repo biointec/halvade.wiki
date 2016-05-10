@@ -203,16 +203,16 @@ Now some configurations need to be set to run Halvade properly, in _example.conf
     M=128
     C=24
     B="/user/<username>/halvade/bin.tar.gz"
-    D="file:///home/<username>/halvade/dbsnp/dbsnp_138.hg19.vcf"
-    R="file:///home/<username>/halvade/ucsc.hg19"
-    S="file:///home/<username>/halvade/STAR_ref/"
-    refdir="file:///home/<username>/halvade/"
+    D="file:///home/<username>/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
+    R="file:///home/<username>/halvade/ref/ucsc.hg19"
+    S="file:///home/<username>/halvade/ref/STAR_ref/"
+    refdir="file:///home/<username>/halvade/ref/"
     I="/user/<username>/halvade/in/"
     O="/user/<username>/halvade/out/"
     smt
     rna
 
-Where _/lustre/<username>/halvade/ref/_ contains the BWA reference, the fasta reference and the dbSNP file.
+Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA reference and the dbSNP file.
 
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
