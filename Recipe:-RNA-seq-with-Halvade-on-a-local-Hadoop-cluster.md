@@ -58,18 +58,17 @@ We will install Hadoop in _/home/<username>/hadoop_ for easy access. Download an
 
     mkdir /home/<username>/hadoop
     cd /home/<username>/hadoop
-	  wget http://www.eu.apache.org/dist/hadoop/common/hadoop-2.7.2/hadoop-2.7.2.tar.gz
-	  tar -xvf hadoop-2.7.2.tar.gz
+    wget http://www.eu.apache.org/dist/hadoop/common/hadoop-2.7.2/hadoop-2.7.2.tar.gz
+    tar -xvf hadoop-2.7.2.tar.gz
     cd hadoop-2.7.2
-
 
 To configure the Hadoop installation to run in psuedo-distributed mode edit these files as follows, creating the file or replacing the line if necessary. We assume the one node in the cluster has 128 GBytes of RAM and 24 CPU cores with simultaneous multi threading enabled.
 
-`etc/hadoop/hadoop-env.sh`:
+*etc/hadoop/hadoop-env.sh*:
 
 	export JAVA_HOME=/your/java/bin/directory
 
-`etc/hadoop/core-site.xml`:
+*etc/hadoop/core-site.xml*:
 
 	<configuration>
 	    <property>
@@ -78,7 +77,7 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 	    </property>
 	</configuration>
 
-`etc/hadoop/hdfs-site.xml`:
+*etc/hadoop/hdfs-site.xml*:
 
 	<configuration>
 		<property>
@@ -87,59 +86,59 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 		</property>
 	</configuration>
 
-`etc/hadoop/mapred-site.xml`:
+*etc/hadoop/mapred-site.xml*:
 
 	<configuration>
-		<property>
-		    <name>mapreduce.framework.name</name>
-		    <value>yarn</value>
-		</property>
     <property>
-      <name>mapreduce.task.timeout</name>
-      <value>1800000</value>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+    <property>
+        <name>mapreduce.task.timeout</name>
+        <value>1800000</value>
     </property>
 	</configuration>
 
-`etc/hadoop/yarn-site.xml`:
+*etc/hadoop/yarn-site.xml*:
 
-	<configuration>
-		<property>
-		    <name>yarn.nodemanager.aux-services</name>
-		    <value>mapreduce_shuffle</value>
-		</property>
-    <property>
-      <name>yarn.nodemanager.resource.memory-mb</name>
-      <value>131072</value>
-    </property>
-    <property>
-      <name>yarn.nodemanager.resource.cpu-vcores</name>
-      <value>48</value>
-    </property>
-    <property>
-      <name>yarn.scheduler.maximum-allocation-mb</name>
-      <value>131072</value>
-    </property>
-    <property>
-      <name>yarn.scheduler.minimum-allocation-mb</name>
-      <value>512</value>
-    </property>
-    <property>
-      <name>yarn.scheduler.maximum-allocation-vcores</name>
-      <value>48</value>
-    </property>
-    <property>
-      <name>yarn.scheduler.minimum-allocation-vcores</name>
-      <value>1</value>
-    </property>
-    <property>
-      <name>yarn.nodemanager.vmem-check-enabled</name>
-      <value>false</value>
-    </property>
-    <property>
-      <name>yarn.nodemanager.pmem-check-enabled</name>
-      <value>false</value>
-    </property>
-	</configuration>
+    <configuration>
+      <property>
+          <name>yarn.nodemanager.aux-services</name>
+          <value>mapreduce_shuffle</value>
+      </property>
+      <property>
+          <name>yarn.nodemanager.resource.memory-mb</name>
+          <value>131072</value>
+      </property>
+      <property>
+          <name>yarn.nodemanager.resource.cpu-vcores</name>
+          <value>48</value>
+      </property>
+      <property>
+          <name>yarn.scheduler.maximum-allocation-mb</name>
+          <value>131072</value>
+      </property>
+      <property>
+          <name>yarn.scheduler.minimum-allocation-mb</name>
+          <value>512</value>
+      </property>
+      <property>
+          <name>yarn.scheduler.maximum-allocation-vcores</name>
+          <value>48</value>
+      </property>
+      <property>
+          <name>yarn.scheduler.minimum-allocation-vcores</name>
+          <value>1</value>
+      </property>
+      <property>
+          <name>yarn.nodemanager.vmem-check-enabled</name>
+          <value>false</value>
+      </property>
+      <property>
+          <name>yarn.nodemanager.pmem-check-enabled</name>
+          <value>false</value>
+      </property>
+    </configuration>
 
 Additionally we need to make sure that that the node can make a passwordless connection to localhost with ssh, check if `ssh localhost` works without a password. If this isn't the case run the following commands:
 
@@ -152,8 +151,7 @@ Now we need to format the NameNode and start the HDFS and Yarn services, do this
     bin/hdfs namenode -format
     sbin/start-dfs.sh
     sbin/start-yarn.sh
-    bin/hdfs dfs -mkdir /user
-    bin/hdfs dfs -mkdir /user/<username>
+    bin/hdfs dfs -mkdir -p /user/<username>
 
 Now Hadoop can be run from the `bin/hadoop` command but we need to add this to the `PATH` so the Halvade script will be able to run, add this line to your `.bashrc` file and then open a new terminal so the changes are loaded:
 
