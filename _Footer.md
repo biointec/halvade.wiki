@@ -1,1 +1,1 @@
-[Halvade Wiki Home](Home) - [Halvade Manual](Halvade-Manual)
+[Halvade Wiki Home](Home)
