@@ -169,7 +169,7 @@ As for the dbSNP a similar file can be made in the directory of the database, e.
 The same is valid if you distributed the reference to each node before executing the job, make sure these files are present on every node so Halvade can find the local files.
 
 ### Configure Halvade
-Now some configurations need to be set to run Halvade properly, in _example.config_ the basic options are provided, copy this file and adjust accordingly, assuming a 16 node cluster with 128GB memory and 24 cores with symultaenous multithreading:
+Now some configurations need to be set to run Halvade properly, in _example.config_ the basic options are provided, copy this file and adjust accordingly, assuming a 16 node cluster with 128GB memory and 24 cores with simultaneous multi threading:
 
     N=16
     M=128
