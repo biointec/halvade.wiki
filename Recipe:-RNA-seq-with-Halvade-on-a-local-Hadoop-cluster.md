@@ -88,56 +88,56 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 
 *etc/hadoop/mapred-site.xml*:
 
-	<configuration>
-    <property>
-        <name>mapreduce.framework.name</name>
-        <value>yarn</value>
-    </property>
-    <property>
-        <name>mapreduce.task.timeout</name>
-        <value>1800000</value>
-    </property>
-	</configuration>
+    <configuration>
+        <property>
+            <name>mapreduce.framework.name</name>
+            <value>yarn</value>
+        </property>
+        <property>
+            <name>mapreduce.task.timeout</name>
+            <value>1800000</value>
+        </property>
+    </configuration>
 
 *etc/hadoop/yarn-site.xml*:
 
     <configuration>
-      <property>
-          <name>yarn.nodemanager.aux-services</name>
-          <value>mapreduce_shuffle</value>
-      </property>
-      <property>
-          <name>yarn.nodemanager.resource.memory-mb</name>
-          <value>131072</value>
-      </property>
-      <property>
-          <name>yarn.nodemanager.resource.cpu-vcores</name>
-          <value>48</value>
-      </property>
-      <property>
-          <name>yarn.scheduler.maximum-allocation-mb</name>
-          <value>131072</value>
-      </property>
-      <property>
-          <name>yarn.scheduler.minimum-allocation-mb</name>
-          <value>512</value>
-      </property>
-      <property>
-          <name>yarn.scheduler.maximum-allocation-vcores</name>
-          <value>48</value>
-      </property>
-      <property>
-          <name>yarn.scheduler.minimum-allocation-vcores</name>
-          <value>1</value>
-      </property>
-      <property>
-          <name>yarn.nodemanager.vmem-check-enabled</name>
-          <value>false</value>
-      </property>
-      <property>
-          <name>yarn.nodemanager.pmem-check-enabled</name>
-          <value>false</value>
-      </property>
+        <property>
+            <name>yarn.nodemanager.aux-services</name>
+            <value>mapreduce_shuffle</value>
+        </property>
+        <property>
+            <name>yarn.nodemanager.resource.memory-mb</name>
+            <value>131072</value>
+        </property>
+        <property>
+            <name>yarn.nodemanager.resource.cpu-vcores</name>
+            <value>48</value>
+        </property>
+        <property>
+            <name>yarn.scheduler.maximum-allocation-mb</name>
+            <value>131072</value>
+        </property>
+        <property>
+            <name>yarn.scheduler.minimum-allocation-mb</name>
+            <value>512</value>
+        </property>
+        <property>
+            <name>yarn.scheduler.maximum-allocation-vcores</name>
+            <value>48</value>
+        </property>
+        <property>
+            <name>yarn.scheduler.minimum-allocation-vcores</name>
+            <value>1</value>
+        </property>
+        <property>
+            <name>yarn.nodemanager.vmem-check-enabled</name>
+            <value>false</value>
+        </property>
+        <property>
+            <name>yarn.nodemanager.pmem-check-enabled</name>
+            <value>false</value>
+        </property>
     </configuration>
 
 Additionally we need to make sure that that the node can make a passwordless connection to localhost with ssh, check if `ssh localhost` works without a password. If this isn't the case run the following commands:
