@@ -217,6 +217,6 @@ Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA ref
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
 
-    python runHalvade.py
+    python runHalvade.py example.config
 
 When Halvade is finished, a vcf file will be created called _/user/\<username\>/halvade/out/merge/HalvadeCombined.vcf_ which contains all called variants.
