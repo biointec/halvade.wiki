@@ -144,6 +144,15 @@ If a line like the following is present in the _hadoop-env.sh_ file, then this s
         </property>
     </configuration>
 
+
+For **etc/hadoop/capacity-scheduler.xml** just change the following value and leave all the others the same. This allows Yarn to schedule containers based on available CPU cores and memory instead of only taking into account the memory:
+
+    <property>
+        <name>yarn.scheduler.capacity.resource-calculator</name>
+        <value>org.apache.hadoop.yarn.util.resource.DominantResourceCalculator</value>
+    </property>
+
+
 Additionally we need to make sure that that the node can make a passwordless connection to localhost with ssh, check if `ssh localhost` works without a password. If this isn't the case run the following commands:
 
     ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa
