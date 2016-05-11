@@ -146,7 +146,7 @@ Additionally we need to make sure that that the node can make a passwordless con
     cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
     chmod 0600 ~/.ssh/authorized_keys
 
-Now we need to format the NameNode and start the HDFS and Yarn services, do this as follows:
+Now we need to format the NameNode (which creates a HDFS directory in _/tmp_) and start the HDFS and Yarn services, do this as follows:
 
     bin/hdfs namenode -format
     sbin/start-dfs.sh
