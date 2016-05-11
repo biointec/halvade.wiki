@@ -36,8 +36,8 @@ For the BQSR step, GATK needs a dbSNP file which is available for download here:
 While you are downloading the dbsnp database, the STAR index can be created, for this untar the _bin.tar.gz_ file to get the STAR binary and use this to index the (unzipped) FASTA file you just downloaded. Here 8 threads are used:
 
     tar -xvf bin.tar.gz
-    mkdir ./ref/STAR_ref/
-    ./bin/STAR --genomeDir ./ref/STAR_ref/ --genomeFastaFiles ucsc.hg19.fasta --runMode genomeGenerate --runThreadN 8
+    mkdir ref/STAR_ref/
+    ./bin/STAR --genomeDir ref/STAR_ref/ --genomeFastaFiles ref/ucsc.hg19.fasta --runMode genomeGenerate --runThreadN 8
 
 This will create a folder containing the STAR genome which will be uploaded to HDFS to be used in Halvade in the last step. Note that this process needs at least 32 GBytes of RAM memory to complete successfully.
 
