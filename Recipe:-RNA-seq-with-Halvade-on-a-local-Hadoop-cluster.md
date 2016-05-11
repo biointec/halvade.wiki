@@ -166,7 +166,7 @@ Now we need to format the NameNode (which creates a HDFS directory in _/tmp_) an
     sbin/start-yarn.sh
     bin/hdfs dfs -mkdir -p /user/<username>
 
-Now Hadoop can be run from the `bin/hadoop` command but we need to add this to the `PATH` so the Halvade script will be able to run, add this line to your `.bashrc` file and then open a new terminal so the changes are loaded:
+Now Hadoop can be run from the `bin/hadoop` command but we need to add this to the `PATH` so the Halvade script will be able to run. To do this either run the following command to use the current terminal or add this line to your `.bashrc` file and then open a new terminal so the changes are loaded:
 
     export PATH=$PATH:/home/<username>/hadoop/hadoop-2.7.2/bin
 
