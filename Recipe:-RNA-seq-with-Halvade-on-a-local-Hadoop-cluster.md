@@ -9,9 +9,9 @@ The dataset used in this tutorial is taken from the encode project under the _SK
     wget https://www.encodeproject.org/files/ENCFF635CQM/@@download/ENCFF635CQM.fastq.gz
 
 ### Halvade
-Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v1.2.0 do:
+Every Halvade release is available at [github](https://github.com/biointec/halvade/releases). Download and extract this archive, for version v1.2.0 do:
 
-    wget https://github.com/ddcap/halvade/releases/download/v1.2.0/Halvade_v1.2.0.tar.gz
+    wget https://github.com/biointec/halvade/releases/download/v1.2.0/Halvade_v1.2.0.tar.gz
     tar xvf Halvade_1.2.0.tar.gz
 
 ### Reference
