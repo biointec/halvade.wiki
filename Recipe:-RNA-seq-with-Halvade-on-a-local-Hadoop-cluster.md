@@ -211,14 +211,14 @@ Now some configurations need to be set to run Halvade properly, in _example.conf
     D="file:///home/<username>/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
     R="file:///home/<username>/halvade/ref/ucsc.hg19"
     S="file:///home/<username>/halvade/ref/STAR_ref/"
-    refdir="file:///home/<username>/halvade/ref/"
+    refdir="/home/<username>/halvade/ref/"
     I="/user/<username>/halvade/in/"
     O="/user/<username>/halvade/out/"
     smt
     rna
     P
 
-Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA reference and the dbSNP file. We advise to use Picard during the preprocessing step on a cluster where each core has less than 16 GBytes of RAM to increase performance.
+Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA reference and the dbSNP file. This is expected to be a local directory so this doesn't require a prefix. We advise to use Picard during the preprocessing step on a cluster where each core has less than 16 GBytes of RAM to increase performance.
 
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
