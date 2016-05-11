@@ -68,6 +68,10 @@ To configure the Hadoop installation to run in psuedo-distributed mode edit thes
 
 	export JAVA_HOME=/your/java/bin/directory
 
+If a line like the following is present in the _hadoop-env.sh_ file, then this should be commented out by adding a **#** in front of the line. This will increase the performance of the Halvade Uploader tool.
+
+	export HADOOP_CLIENT_OPTS="-Xmx512m $HADOOP_CLIENT_OPTS"
+
 **etc/hadoop/core-site.xml**:
 
 	<configuration>
