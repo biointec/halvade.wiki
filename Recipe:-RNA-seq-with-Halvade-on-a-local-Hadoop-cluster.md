@@ -192,13 +192,14 @@ The folder should now contain these files:
     ./ucsc.hg19.fasta.fai
 
 
-The input data needs to be preprocessed and stored onto HDFS, this is done with HalvadeUploaderWithLibs.jar. The _bin.tar.gz_ still needs to be available on HDFS as it will be accessed in the distributed cache. For better performance it is advised to increase the Java heap memory for the hadoop command, run these commands:
+The input data needs to be preprocessed and stored onto HDFS, this is done with HalvadeUploaderWithLibs.jar. The _bin.tar.gz_ still needs to be available on HDFS as it will be accessed in the distributed cache. For better performance it is advised to increase the Java heap memory for the hadoop command and revert it back after, run these commands:
 
     cd ../
     hdfs dfs -mkdir -p /user/<username>/halvade/
     hdfs dfs -put bin.tar.gz /user/<username>/halvade/
     export HADOOP_HEAPSIZE=32768
     hadoop jar HalvadeUploaderWithLibs.jar -1 ENCFF005NLJ.fastq.gz -2 ENCFF635CQM.fastq.gz -O /user/<username>/halvade/in/ -t 8
+    export HADOOP_HEAPSIZE=""
 
 ### Configure Halvade
 Now some configurations need to be set to run Halvade properly, in _example.config_ the basic options are provided, copy this file and adjust accordingly, assuming the single node cluster has 128 GBytes of memory and 24 cores with simultaneous multi threading:
