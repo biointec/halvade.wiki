@@ -216,8 +216,9 @@ Now some configurations need to be set to run Halvade properly, in _example.conf
     O="/user/<username>/halvade/out/"
     smt
     rna
+    P
 
-Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA reference and the dbSNP file.
+Where _/home/<username>/halvade/ref/_ contains the STAR reference, the FASTA reference and the dbSNP file. We advise to use Picard during the preprocessing step on a cluster where each core has less than 16 GBytes of ram, to increase performance.
 
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
