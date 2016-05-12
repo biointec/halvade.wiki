@@ -12,7 +12,7 @@ The dataset used in this tutorial is taken from the encode project under the _SK
 Every Halvade release is available at [github](https://github.com/biointec/halvade/releases). Download and extract this archive, for version v1.2.0 do:
 
     wget https://github.com/biointec/halvade/releases/download/v1.2.0/Halvade_v1.2.0.tar.gz
-    tar xvf Halvade_v1.2.0.tar.gz
+    tar -xvf Halvade_v1.2.0.tar.gz
 
 ### Reference
 The reference consists a FASTA file containing the human genome, an index and a dictionary file. We create a subdirectory to contain all reference files and then download the reference files:
