@@ -176,7 +176,7 @@ Now some configurations need to be set to run Halvade properly, in _example.conf
     C=24
     B="/user/<username>/halvade/bin.tar.gz"
     D="/user/<username>/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
-    R="/user/<username>/halvade/ref/ucsc.hg19"
+    R="/user/<username>/halvade/ref/ucsc.hg19.fasta"
     I="/user/<username>/halvade/in/"
     O="/user/<username>/halvade/out/"
     smt
